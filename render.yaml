@@ -1,0 +1,13 @@
+﻿services:
+  - type: web
+    name: meeting-room-api
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn run_flask:app
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+    healthCheckPath: /health
+    autoDeploy: true
